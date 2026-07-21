@@ -137,6 +137,24 @@ ul.check li:after{content:"";position:absolute;left:4.5px;top:10px;width:8px;hei
 
 .tag{display:inline-block;background:var(--lila);color:var(--plum);font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:7px 14px;border-radius:30px;margin:4px 6px 0 0;}
 
+/* template action buttons */
+.tpl-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px;}
+.abtn{font-family:'Poppins';font-size:14px;font-weight:500;padding:13px 24px;border-radius:40px;border:1.5px solid var(--plum);background:transparent;color:var(--plum);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px;transition:.2s;}
+.abtn:hover{background:var(--lila);}
+.abtn.primary{background:var(--plum);color:var(--cream);border-color:var(--plum);}
+.abtn.primary:hover{background:#4A2B68;}
+.abtn.ghost{border-color:var(--gold-soft);color:var(--gold);}
+.abtn.ghost:hover{background:#F6EEDD;}
+
+/* print: only the template section */
+@media print{
+  nav,header,footer,section:not(#template),.tpl-actions,#promptResult,.vs,.notebox{display:none !important;}
+  body{background:#fff;}
+  section#template{padding:10px 0;}
+  .tpl{break-inside:avoid;border:1px solid #ccc;}
+  .tpl textarea,.tpl input{border-bottom:1px dotted #999;}
+}
+
 /* footer */
 footer{background:linear-gradient(165deg,#31194a 0%,var(--plum-deep) 55%,#241134 100%);color:var(--cream);text-align:center;position:relative;overflow:hidden;}
 footer .glow{position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(124,92,191,.45),transparent 65%);top:-140px;left:-120px;}
@@ -333,6 +351,16 @@ footer .meta{margin-top:52px;display:flex;justify-content:center;gap:28px;flex-w
     </div>
 
     <div class="notebox">📎 Gebruik dit document om jouw AI-assistent te trainen in tools zoals ChatGPT of Claude. Vul elk onderdeel in met zorg en precisie, en laat het jouw digitale rechterhand exact vertellen wie jij bent en hoe je communiceert.</div>
+
+    <div class="tpl-actions">
+      <button class="abtn primary" id="makePrompt">✨ Zet om in AI-prompt</button>
+      <button class="abtn" id="savePdf">📄 Sla op als PDF</button>
+      <a class="abtn ghost" href="OWN-YOUR-AI-Weggever-Unleash-Studio.pdf" download>⬇ Download de originele PDF</a>
+    </div>
+    <p class="body" style="font-size:12.5px;margin-top:10px;color:#8d7fa0">"Zet om in AI-prompt" bundelt jouw antwoorden (én de open vragen) tot één prompt die je in ChatGPT of Claude plakt. "Sla op als PDF" print alleen het ingevulde template — kies daar "Opslaan als PDF".</p>
+    <div id="promptResult" style="display:none;margin-top:16px">
+      <div class="prompt"><button class="copybtn" data-copy="promptText">Kopieer</button><div class="plabel">✂️ Jouw prompt</div><p id="promptText" style="white-space:pre-wrap"></p></div>
+    </div>
   </div>
 </section>
 
@@ -447,6 +475,35 @@ footer .meta{margin-top:52px;display:flex;justify-content:center;gap:28px;flex-w
 </footer>
 
 <script>
+// Zet ingevuld template om in een AI-prompt
+document.getElementById('makePrompt').addEventListener('click',function(){
+  var out=[];
+  out.push("Dit is mijn Business Blueprint (van de weggever OWN YOUR AI van Unleash Studio). Gebruik dit vanaf nu als vaste context over mijn bedrijf, mijn tone of voice en mijn aanbod, en schrijf alles in mijn stem.");
+  out.push("");
+  out.push("Staat er ergens [NOG INVULLEN]? Vul dat onderdeel dan aan op basis van wat je al van mij weet — alleen met informatie die echt van mij komt, zonder aannames. Ontbreekt informatie, stel mij dan gerichte vragen. Daarna scherp ik het zelf aan.");
+  document.querySelectorAll('#template .tpl').forEach(function(tpl){
+    var deel=tpl.querySelector('.part'), titel=tpl.querySelector('h3');
+    out.push(""); out.push("=== "+(deel?deel.innerText.toUpperCase()+" · ":"")+(titel?titel.innerText.toUpperCase():"")+" ===");
+    tpl.querySelectorAll('.lbl').forEach(function(lbl){
+      var el=lbl.nextElementSibling;
+      var hint="";
+      if(el&&el.classList.contains('hint')){hint=el.innerText;el=el.nextElementSibling;}
+      var val=(el&&(el.tagName==='INPUT'||el.tagName==='TEXTAREA'))?el.value.trim():"";
+      out.push("• "+lbl.innerText+": "+(val?val:"[NOG INVULLEN]"+(hint?" ("+hint+")":"")));
+    });
+  });
+  var text=out.join("\n");
+  var res=document.getElementById('promptResult');
+  document.getElementById('promptText').innerText=text;
+  res.style.display='block';
+  res.scrollIntoView({behavior:'smooth',block:'nearest'});
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){
+    var b=document.getElementById('makePrompt');b.textContent='✨ Gekopieerd naar klembord ✓';setTimeout(function(){b.textContent='✨ Zet om in AI-prompt';},2500);
+  }).catch(function(){});}
+});
+// Print alleen het template (opslaan als PDF via printdialoog)
+document.getElementById('savePdf').addEventListener('click',function(){window.print();});
+
 document.querySelectorAll('.copybtn').forEach(function(btn){
   btn.addEventListener('click',function(){
     var el=document.getElementById(btn.getAttribute('data-copy'));
