@@ -480,7 +480,7 @@ document.getElementById('makePrompt').addEventListener('click',function(){
   var out=[];
   out.push("Dit is mijn Business Blueprint (van de weggever OWN YOUR AI van Unleash Studio). Gebruik dit vanaf nu als vaste context over mijn bedrijf, mijn tone of voice en mijn aanbod, en schrijf alles in mijn stem.");
   out.push("");
-  out.push("Staat er ergens [NOG INVULLEN]? Vul dat onderdeel dan aan op basis van wat je al van mij weet — alleen met informatie die echt van mij komt, zonder aannames. Ontbreekt informatie, stel mij dan gerichte vragen. Daarna scherp ik het zelf aan.");
+  out.push("Staat er ergens [NOG INVULLEN]? Vul dat onderdeel dan aan op basis van wat je al van mij weet — alleen met informatie die echt van mij komt, zonder aannames. Ontbreekt informatie, stel mij dan gerichte vragen (maximaal 3 tegelijk). En weet ik zelf nog niet wat ik bij een onderdeel wil? Stel dan 2-3 concrete voorbeelden of opties voor die passen bij mijn bedrijf, zodat ik kan kiezen of combineren. Daarna scherp ik alles zelf aan.");
   document.querySelectorAll('#template .tpl').forEach(function(tpl){
     var deel=tpl.querySelector('.part'), titel=tpl.querySelector('h3');
     out.push(""); out.push("=== "+(deel?deel.innerText.toUpperCase()+" · ":"")+(titel?titel.innerText.toUpperCase():"")+" ===");
