@@ -183,8 +183,10 @@ function plan(){
 function plain(s){return s.replace(/<[^>]+>/g,'')}
 function showResult(){
  const p=plan();
- const share='✦ Mijn Unleash game plan\n\nIk ben '+p.f.n+' '+p.f.e+' en werk als '+TYPEN[A.type]+'.\nMijn focus: '+p.f.n+'.\nOver 30 dagen wil ik: '+p.d[0].toLowerCase()+'.\nMijn eerste stap deze week: '+p.l[0].toLowerCase()+'.\n\nWie loopt dezelfde route? 👇';
- const prompt='Ik ben '+TYPEN[A.type]+' en ik zit in de fase '+p.f.n+' van de Unleash-methode. Waar ik nu op vastloop: '+Q[2].o.find(o=>o[0]===A.fase)[3].toLowerCase()+'. Over 30 dagen wil ik: '+p.d[0].toLowerCase()+'. Ik heb '+Q[4].o.find(o=>o[0]===A.tijd)[2].toLowerCase()+' per week.\n\nStel me eerst vijf korte vragen over mijn bedrijf en mijn klanten, één voor één. Maak daarna een concreet plan voor deze week met maximaal drie taken, en zeg bij elke taak hoe jij me erbij helpt.';
+ const lc=x=>x.charAt(0).toLowerCase()+x.slice(1);
+ const doelT=lc(Q[3].o.find(o=>o[0]===A.doel)[2]),vastT=lc(Q[2].o.find(o=>o[0]===A.fase)[2]);
+ const share='✦ Mijn Unleash game plan\n\nIk werk als '+TYPEN[A.type]+' en zit in de fase '+p.f.n+' '+p.f.e+': '+p.f.sub+'.\nOver 30 dagen wil ik: '+doelT+'.\nMijn eerste stap deze week: '+lc(p.l[0])+'.\n\nWie loopt dezelfde route? 👇';
+ const prompt='Ik ben '+TYPEN[A.type]+' en ik zit in de fase '+p.f.n+' ('+p.f.sub+') van de Unleash-methode. Waar ik nu op vastloop: '+vastT+'. Over 30 dagen wil ik: '+doelT+'. Ik heb '+lc(Q[4].o.find(o=>o[0]===A.tijd)[2])+' per week.\n\nStel me eerst vijf korte vragen over mijn bedrijf en mijn klanten, één voor één. Maak daarna een concreet plan voor deze week met maximaal drie taken, en zeg bij elke taak hoe jij me erbij helpt.';
  $('quiz').classList.add('hide');
  const r=$('result');r.classList.remove('hide');
  r.innerHTML=
