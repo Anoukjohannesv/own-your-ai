@@ -9,92 +9,127 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,800;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: warm, helder, aanmoedigend; een gids die je de weg wijst
-   IDEA: een routekaart met vier haltes, als een schatkaart die je zelf invult
-   PICTURE: de quiz zelf bovenaan, daarna een getekende route met vier stations
-   COLOUR and TYPE: donker plum kop met goud, licht werkvlak met plum en goud accenten; Fraunces vet + Plus Jakarta Sans
-   LAYOUT: één rustige kolom, vraagkaart, daarna game plan als kaart en route */
-:root{color-scheme:light;--bg:#FBF7F2;--card:#fff;--ink:#241B2B;--sub:#6B5C78;--line:#E8DFEE;--plum:#3B2157;--plum2:#2A163F;--viol:#7B4FB8;--lav:#EFE6F7;--gold:#D6B47E;--goldD:#9A7638;--teal:#2F7C7A}
+   IDEA: een routekaart met vier haltes, in de stijl van de Vault-templates
+   PICTURE: plum kopkaart met fase-ring, daaronder witte kaarten met gouden nummertegels
+   COLOUR and TYPE: licht werkvlak, plum en goud accenten, teal voor klaar; Fraunces vet + Plus Jakarta Sans
+   LAYOUT: één kolom van 880px, kopkaart, voortgangspil, genummerde secties */
+:root{color-scheme:light;--bg:#FBF7F2;--ink:#241B2B;--sub:#6B5C78;--line:#E8DFEE;--plum:#3B2157;--plum2:#2A163F;--viol:#7B4FB8;--lav:#EFE6F7;--gold:#D6B47E;--goldD:#9A7638;--teal:#2F7C7A}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Plus Jakarta Sans',system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:'Fraunces',Georgia,serif;letter-spacing:-.015em;line-height:1.08;margin:0;text-wrap:balance}
-.hero{position:relative;color:#F6EFFA;padding:clamp(34px,6vw,72px) max(5vw,18px) clamp(90px,10vw,120px);overflow:hidden;
-background:radial-gradient(38% 60% at 6% 10%,rgba(214,180,126,.28),transparent 70%),radial-gradient(45% 70% at 96% 100%,rgba(47,124,122,.5),transparent 70%),radial-gradient(50% 70% at 70% 0%,rgba(138,79,209,.55),transparent 70%),linear-gradient(135deg,#2A163F,#3B2157 45%,#1F1233)}
-.hero::after{content:"";position:absolute;left:-5%;right:-5%;bottom:38px;height:2px;background:linear-gradient(90deg,transparent,rgba(230,207,162,.9),transparent);transform:rotate(-2deg)}
-.hin{max-width:760px;margin:0 auto;position:relative;z-index:1}
-.pill{display:inline-block;font-size:13px;font-weight:800;color:var(--plum2);background:linear-gradient(135deg,#F3DDB0,#D6B47E);padding:6px 14px;border-radius:999px}
-.hero h1{font-size:clamp(36px,6vw,56px);font-weight:800;margin:18px 0 14px;color:#FFF8F0}
-.gold{background:linear-gradient(100deg,#F6E3B8,#D6B47E 45%,#F3DDB0 70%,#C79E5E);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p{font-size:18px;max-width:600px;margin:0;color:rgba(246,239,250,.9)}
-main{max-width:760px;margin:-70px auto 0;padding:0 max(4vw,14px) 60px;position:relative;z-index:2}
-.card{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 18px 44px rgba(59,33,87,.10);padding:clamp(22px,4vw,40px)}
-.bar{height:8px;background:var(--lav);border-radius:99px;overflow:hidden;margin-bottom:10px}
-.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--viol),var(--gold));border-radius:99px;transition:width .4s}
-.count{font-size:14px;color:var(--sub);font-weight:600;margin-bottom:18px}
+body{margin:0;color:var(--ink);font:16px/1.6 'Plus Jakarta Sans',system-ui,sans-serif;overflow-x:clip;min-height:100vh;
+background:radial-gradient(60% 40% at 0% 0%,rgba(214,180,126,.18),transparent 70%),radial-gradient(50% 40% at 100% 12%,rgba(138,79,209,.11),transparent 70%),radial-gradient(60% 40% at 80% 100%,rgba(47,124,122,.09),transparent 70%),#FBF7F2;background-attachment:fixed}
+h1,h2,h3,h4{font-family:'Fraunces',Georgia,serif;letter-spacing:-.015em;line-height:1.08;margin:0;text-wrap:balance}
+.wrap{max-width:880px;margin:0 auto;padding:22px max(4vw,14px) 60px}
+.hide{display:none!important}
+/* kopkaart */
+.hero{position:relative;overflow:hidden;color:#F6EFFA;border-radius:28px;padding:clamp(30px,5vw,48px) clamp(24px,5vw,46px);box-shadow:0 24px 60px -30px rgba(42,22,63,.75);
+background:radial-gradient(38% 60% at 6% 10%,rgba(214,180,126,.26),transparent 70%),radial-gradient(45% 70% at 96% 100%,rgba(47,124,122,.45),transparent 70%),radial-gradient(50% 70% at 70% 0%,rgba(138,79,209,.55),transparent 70%),linear-gradient(135deg,#2A163F,#3B2157 45%,#1F1233)}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(1.8px 1.8px at 14% 26%,#FFF0D2,transparent 60%),radial-gradient(1.4px 1.4px at 44% 14%,#FFF0D2,transparent 60%),radial-gradient(1.4px 1.4px at 58% 80%,rgba(255,240,210,.8),transparent 60%),radial-gradient(1.8px 1.8px at 72% 30%,rgba(255,240,210,.7),transparent 60%),radial-gradient(1.4px 1.4px at 30% 70%,rgba(255,240,210,.6),transparent 60%),radial-gradient(1.2px 1.2px at 88% 62%,rgba(255,240,210,.7),transparent 60%)}
+.hero::after{content:"";position:absolute;left:-60px;bottom:22px;width:560px;height:2px;background:linear-gradient(90deg,transparent,rgba(230,207,162,.9),transparent);transform:rotate(-6deg);opacity:.7}
+.hin{position:relative;z-index:1;display:flex;align-items:center;gap:28px}
+.htxt{flex:1}
+.badge{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;font-size:28px;background:linear-gradient(150deg,#F6E3B8,#D6B47E);box-shadow:0 6px 0 rgba(184,148,74,.5),0 18px 30px -12px rgba(0,0,0,.5);margin-bottom:18px}
+.eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#E6CFA2;font-weight:800}
+.hero h1{font-size:clamp(36px,6vw,58px);font-weight:800;margin:8px 0 12px;color:#FFF8F0}
+.hero h1 em{font-style:italic;font-weight:500;color:#D9C2F2}
+.goldt{background:linear-gradient(100deg,#F6E3B8,#D6B47E 45%,#F3DDB0 70%,#C79E5E);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{font-size:17px;max-width:540px;margin:0;color:rgba(246,239,250,.9)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{font-size:13.5px;font-weight:700;padding:7px 14px;border-radius:999px;border:1.5px solid rgba(230,207,162,.6);background:rgba(255,255,255,.10);color:#FFF4E2}
+.ring{flex:none;position:relative;width:170px;height:170px}
+.ring svg{width:100%;height:100%}
+.ring .rt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .rt b{font-family:'Fraunces',serif;font-size:42px;line-height:1;color:#F6E3B8}
+.ring .rt span{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#E6CFA2;font-weight:700;margin-top:6px}
+.fases{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:26px}
+.fase{border-radius:14px;padding:10px 12px;background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.14);font-size:13px;color:rgba(246,239,250,.7);line-height:1.3}
+.fase b{display:block;font-family:'Fraunces',serif;font-size:17px;color:#F6EFFA}
+.fase.nu{background:linear-gradient(150deg,#F6E3B8,#D6B47E);border-color:#F3DDB0;color:#4A3520;box-shadow:0 10px 24px -12px rgba(214,180,126,.9)}
+.fase.nu b{color:#2A163F}
+/* voortgangspil */
+.ckbar{position:sticky;top:10px;z-index:20;display:flex;align-items:center;gap:16px;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:999px;padding:10px 12px 10px 22px;box-shadow:0 12px 30px -18px rgba(59,33,87,.45);margin:22px 0}
+.ckbar .lbl{font-weight:800;font-size:13.5px;color:var(--plum);white-space:nowrap}
+.track{flex:1;height:10px;border-radius:99px;background:var(--lav);overflow:hidden}
+.track i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#7B4FB8,#D6B47E);transition:width .5s ease}
+.ckbar button{font:inherit;font-weight:700;font-size:12.5px;border-radius:999px;padding:9px 15px;cursor:pointer;border:1px solid #D9CDE3;background:#fff;color:var(--plum);white-space:nowrap}
+/* secties */
+.sec{background:#fff;border:1px solid var(--line);border-radius:24px;padding:26px 26px 22px;margin-bottom:20px;box-shadow:0 16px 40px -28px rgba(59,33,87,.4);position:relative;overflow:hidden}
+.sec::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:linear-gradient(180deg,#D6B47E,#7B4FB8)}
+.sec.klaar::before{background:linear-gradient(180deg,#2F7C7A,#7FC9C5)}
+.sh{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.tile{flex:none;width:46px;height:46px;border-radius:15px;display:grid;place-items:center;font-family:'Fraunces',serif;font-weight:800;font-size:19px;color:var(--plum2);background:linear-gradient(150deg,#F6E3B8,#D6B47E);box-shadow:0 5px 0 rgba(184,148,74,.45)}
+.sk{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--goldD);font-weight:800}
+.sh h3{font-size:clamp(22px,3vw,28px);color:var(--plum)}
+.tel{margin-left:auto;font-size:12px;font-weight:800;color:var(--plum);background:var(--lav);border-radius:999px;padding:6px 12px;white-space:nowrap}
+.sec.klaar .tel{background:#DDF0EE;color:#1E5C5A}
+.intro{color:var(--sub);margin:-6px 0 14px}
+.rows{display:grid;gap:10px}
+.row{display:flex;gap:14px;align-items:flex-start;background:#FBF7F2;border:1.5px solid #EDE4F1;border-radius:16px;padding:16px 18px;transition:border-color .2s,transform .2s,box-shadow .2s}
+.row:hover{border-color:#B48CE6;transform:translateY(-1px);box-shadow:0 10px 22px -16px rgba(59,33,87,.5)}
+.wk{flex:none;width:54px;text-align:center;border-radius:13px;padding:7px 0 6px;background:var(--plum);color:#F3DDB0;font-family:'Fraunces',serif;font-weight:800;font-size:20px;line-height:1}
+.wk small{display:block;font:800 9px 'Plus Jakarta Sans',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#D9C2F2;margin-bottom:3px}
+.row:last-child .wk.w{background:linear-gradient(150deg,#F6E3B8,#D6B47E);color:var(--plum2)}
+.row:last-child .wk.w small{color:#6B4F1E}
+.row h4{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;letter-spacing:0;font-size:16px;line-height:1.35;color:var(--ink);margin-bottom:3px}
+.row p{margin:0;color:var(--sub);font-size:14.5px}
+.row b{color:var(--ink)}
+.where{display:inline-block;margin-top:9px;font-size:12.5px;font-weight:700;color:#1E5C5A;background:#DDF0EE;border-radius:99px;padding:4px 11px}
+label.row{cursor:pointer;align-items:center}
+label.row input{position:absolute;opacity:0;pointer-events:none}
+.bx{flex:none;width:26px;height:26px;border-radius:9px;border:2px solid #C9B5DA;background:#fff;display:grid;place-items:center;font-weight:800;color:transparent}
+label.row:has(input:checked){background:linear-gradient(90deg,#F3ECF6,#FBF7F2);border-color:#D9C2F2}
+label.row:has(input:checked) .bx{background:linear-gradient(150deg,#F6E3B8,#D6B47E);border-color:#D6B47E;color:var(--plum2)}
+label.row:has(input:checked) .tx{color:#7C6C88;text-decoration:line-through;text-decoration-color:#B8944A}
+label.row:has(input:focus-visible){outline:3px solid var(--gold);outline-offset:2px}
+.tx{font-weight:600}
+.tip{background:#fff;border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:16px;padding:14px 18px;margin-top:14px;color:#4D3D5B;font-size:15px}
+.formbox{background:#FBF7F2;border:1.5px solid #EDE4F1;border-radius:16px;padding:6px}
+.share{background:#FBF7F2;border:1.5px dashed #D9C2F2;border-radius:16px;padding:16px 18px}
+.share pre,.prompt pre{white-space:pre-wrap;font:15px/1.55 'Plus Jakarta Sans',sans-serif;margin:0 0 14px}
+.prompt{border-radius:18px;padding:20px 22px;color:#F6EFFA;background:radial-gradient(60% 90% at 90% 0%,rgba(214,180,126,.28),transparent 70%),linear-gradient(135deg,#2A163F,#3B2157)}
+.prompt pre{color:rgba(246,239,250,.92)}
+.ok{font-weight:700;font-size:14px;margin-left:10px;color:var(--teal)}
+.prompt .ok{color:#F3DDB0}
+.eind{border-radius:24px;padding:30px;text-align:center;color:#FFF8F0;background:radial-gradient(60% 90% at 80% 0%,rgba(214,180,126,.3),transparent 70%),linear-gradient(135deg,#2A163F,#3B2157);margin-bottom:20px}
+.eind h3{font-size:28px;color:#F6E3B8}
+.eind p{color:rgba(246,239,250,.85);margin:6px 0 16px}
+/* quiz */
+.card{background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:0 16px 40px -28px rgba(59,33,87,.4);padding:clamp(22px,4vw,36px);margin-top:22px;position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:linear-gradient(180deg,#D6B47E,#7B4FB8)}
+.qtop{display:flex;align-items:center;gap:14px;margin-bottom:20px}
+.count{font-size:13.5px;color:var(--plum);font-weight:800;white-space:nowrap}
 .q h2{font-size:clamp(24px,3.6vw,32px);color:var(--plum);margin-bottom:6px}
 .q .hint{color:var(--sub);margin:0 0 20px}
 .opts{display:grid;gap:10px}
-.opt{display:flex;gap:14px;align-items:center;width:100%;text-align:left;font:inherit;font-weight:600;color:var(--ink);background:#FBF7F2;border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;min-height:56px;cursor:pointer;transition:border-color .2s,background .2s,transform .2s}
-.opt:hover{border-color:var(--viol);background:#fff}
-.opt:focus-visible,.btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.opt.on{border-color:var(--viol);background:var(--lav)}
-.opt .k{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--lav);color:var(--plum);font-size:18px}
+.opt{display:flex;gap:14px;align-items:center;width:100%;text-align:left;font:inherit;font-weight:700;color:var(--ink);background:#FBF7F2;border:1.5px solid #EDE4F1;border-radius:16px;padding:14px 16px;min-height:58px;cursor:pointer;transition:border-color .2s,background .2s,transform .2s,box-shadow .2s}
+.opt:hover{border-color:#B48CE6;transform:translateY(-1px);box-shadow:0 10px 22px -16px rgba(59,33,87,.5)}
+.opt:focus-visible,.btn:focus-visible,.ckbar button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.opt.on{border-color:#D6B47E;background:linear-gradient(90deg,#F3ECF6,#FBF7F2)}
+.opt .k{flex:none;width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:var(--lav);font-size:20px}
+.opt.on .k{background:linear-gradient(150deg,#F6E3B8,#D6B47E)}
 .opt small{display:block;font-weight:500;color:var(--sub);font-size:14px}
 .nav{display:flex;justify-content:space-between;gap:10px;margin-top:22px;flex-wrap:wrap}
 .btn{font:inherit;font-weight:800;border-radius:999px;padding:12px 22px;min-height:46px;cursor:pointer;border:1.5px solid transparent}
-.btn.gold{background:linear-gradient(135deg,#F3DDB0,#D6B47E);color:var(--plum2);-webkit-text-fill-color:currentColor}
+.btn.gold{background:linear-gradient(135deg,#F3DDB0,#D6B47E);color:var(--plum2);box-shadow:0 12px 24px -14px rgba(214,180,126,.9)}
 .btn.ghost{background:#fff;color:var(--plum);border-color:#D9CDE3}
-.btn:disabled{opacity:.45;cursor:default}
-.hide{display:none!important}
-/* resultaat */
-.prof{background:#fff;color:#241B2B;border-radius:22px;padding:clamp(24px,4vw,40px);position:relative;overflow:hidden;border:2px solid #D6B47E;box-shadow:0 22px 50px rgba(20,8,36,.35)}
-.prof::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:linear-gradient(90deg,#F3DDB0,#D6B47E,#C79E5E,#F3DDB0)}
-.prof .lbl{color:#9A7638;font-weight:800;font-size:14px}
-.prof h2{font-size:clamp(34px,5vw,48px);font-weight:800;margin:6px 0 10px;color:#3B2157}
-.prof p{margin:0;max-width:560px;color:#4A3D57}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-.chip{font-size:14px;font-weight:700;padding:7px 13px;border-radius:999px;border:1.5px solid #D9CDE3;background:#EFE6F7;color:#3B2157}
-.sec{margin-top:28px}
-.sec>h3{font-size:26px;color:var(--plum);margin-bottom:12px}
-.route{position:relative;display:grid;gap:14px;padding-left:44px}
-.route::before{content:"";position:absolute;left:17px;top:10px;bottom:10px;border-left:3px dashed var(--gold)}
-.stop{position:relative;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px}
-.stop .dot{position:absolute;left:-44px;top:14px;width:37px;height:37px;border-radius:50%;background:var(--plum);color:#F3DDB0;display:grid;place-items:center;font-family:'Fraunces',serif;font-weight:800;font-size:17px;box-shadow:0 0 0 5px var(--bg)}
-.stop:last-child .dot{background:linear-gradient(135deg,#F3DDB0,#D6B47E);color:var(--plum2)}
-.stop h4{margin:0 0 4px;font-size:17px;color:var(--plum)}
-.stop p{margin:0;color:var(--sub)}
-.stop b{color:var(--ink)}
-.where{display:inline-block;margin-top:8px;font-size:13px;font-weight:700;color:var(--teal);background:#E6F2F1;border-radius:99px;padding:3px 10px}
-.today{display:grid;gap:10px;counter-reset:t}
-.today label{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;cursor:pointer}
-.today input{width:22px;height:22px;accent-color:var(--viol);flex:none;margin-top:2px}
-.today label:has(input:checked) span{text-decoration:line-through;color:var(--sub)}
-.tip{background:var(--lav);border-left:4px solid var(--gold);border-radius:12px;padding:14px 16px;margin-top:12px}
-.box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px}
-.box pre{white-space:pre-wrap;font:15px/1.55 'Plus Jakarta Sans',sans-serif;margin:0 0 12px;color:var(--ink)}
-.ok{color:var(--teal);font-weight:700;font-size:14px;margin-left:8px}
-.foot{text-align:center;color:var(--sub);font-size:14px;margin-top:34px}
-@media(max-width:600px){.hero p{font-size:16px}.route{padding-left:36px}.stop .dot{left:-38px;width:32px;height:32px;font-size:15px}.route::before{left:14px}}
+.btn:disabled{opacity:.45;cursor:default;box-shadow:none}
+.foot{text-align:center;color:var(--sub);font-size:13.5px;margin-top:26px}
+@media(max-width:700px){.hin{flex-direction:column;align-items:flex-start}.ring{width:120px;height:120px}.ring .rt b{font-size:30px}.fases{grid-template-columns:repeat(2,minmax(0,1fr))}.sec{padding:20px 16px 16px}.ckbar{padding-left:16px;gap:10px}.ckbar .lbl{font-size:12.5px}.row{padding:14px}.tel{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<header class="hero"><div class="hin">
-<span class="pill">✦ Start hier</span>
-<h1>Jouw <span class="gold">Unleash</span> game plan</h1>
-<p>Zes korte vragen, twee minuten. Daarna weet je precies waar je begint, welke tools bij jou passen en wat je de komende vier weken doet.</p>
-</div></header>
+<div class="wrap">
+<header class="hero" id="hero"></header>
 
-<main>
 <section class="card" id="quiz">
-<div class="bar"><i id="barI"></i></div>
-<div class="count" id="count"></div>
+<div class="qtop"><div class="count" id="count"></div><div class="track"><i id="barI"></i></div></div>
 <div class="q" id="q"></div>
 <div class="nav"><button class="btn ghost" id="back">← Terug</button><button class="btn gold" id="next" disabled>Volgende →</button></div>
 </section>
 
 <section id="result" class="hide"></section>
 <p class="foot">Unleash AI Studio · je antwoorden blijven in deze browser, tenzij je ze naar Anouk stuurt</p>
-</main>
+</div>
 
 <script>
 {
@@ -151,9 +186,10 @@ let A={},i=0;
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.A)A=s.A}catch(e){}
 const $=id=>document.getElementById(id);
 
+const HERO0='<div class="hin"><div class="htxt"><div class="badge">🧭</div><div class="eyebrow">Start hier · Unleash AI Studio</div><h1>Jouw <span class="goldt">Unleash</span> <em>game plan</em></h1><p>Zes korte vragen, twee minuten. Daarna weet je in welke fase van de Unleash-methode je zit, welke lessen en tools bij jou passen en wat je de komende vier weken doet.</p></div></div>';
 function drawQ(){
- const q=Q[i];
- $('barI').style.width=(i/Q.length*100)+'%';
+ const q=Q[i];$('hero').innerHTML=HERO0;
+ $('barI').style.width=((i+(A[q.id]?1:0))/Q.length*100)+'%';
  $('count').textContent='Vraag '+(i+1)+' van '+Q.length;
  $('q').innerHTML='<h2>'+q.t+'</h2><p class="hint">'+q.h+'</p><div class="opts">'+q.o.map(o=>'<button class="opt'+(A[q.id]===o[0]?' on':'')+'" data-v="'+o[0]+'"><span class="k">'+o[1]+'</span><span>'+o[2]+(o[3]?'<small>'+o[3]+'</small>':'')+'</span></button>').join('')+'</div>';
  $('back').style.visibility=i?'visible':'hidden';
@@ -189,21 +225,30 @@ function showResult(){
  const prompt='Ik ben '+TYPEN[A.type]+' en ik zit in de fase '+p.f.n+' ('+p.f.sub+') van de Unleash-methode. Waar ik nu op vastloop: '+vastT+'. Over 30 dagen wil ik: '+doelT+'. Ik heb '+lc(Q[4].o.find(o=>o[0]===A.tijd)[2])+' per week.\n\nStel me eerst vijf korte vragen over mijn bedrijf en mijn klanten, één voor één. Maak daarna een concreet plan voor deze week met maximaal drie taken, en zeg bij elke taak hoe jij me erbij helpt.';
  $('quiz').classList.add('hide');
  const r=$('result');r.classList.remove('hide');
+ const ORDE=['uncover','align','build','flow'],fi=ORDE.indexOf(A.fase);
+ const ring='<div class="ring"><svg viewBox="0 0 170 170">'+ORDE.map((k,n)=>'<circle cx="85" cy="85" r="70" fill="none" stroke-width="11" stroke-linecap="round" stroke="'+(n===fi?'#F3DDB0':n<fi?'rgba(214,180,126,.55)':'rgba(255,255,255,.14)')+'" stroke-dasharray="96 344" transform="rotate('+(n*90-90+4)+' 85 85)"/>').join('')+'</svg><div class="rt"><b>'+(fi+1)+'/4</b><span>Jouw fase</span></div></div>';
+ $('hero').innerHTML='<div class="hin"><div class="htxt"><div class="badge">'+p.f.e+'</div><div class="eyebrow">Jouw fase in de Unleash-methode</div><h1><span class="goldt">'+p.f.n+'</span> <em>'+p.f.sub+'</em></h1><p>'+p.f.d+'</p><div class="chips"><span class="chip">'+TYPEN[A.type][0].toUpperCase()+TYPEN[A.type].slice(1)+'</span><span class="chip">Doel: '+p.d[0]+'</span><span class="chip">'+Q[4].o.find(o=>o[0]===A.tijd)[2]+' per week</span></div></div>'+ring+'</div>'+
+  '<div class="fases">'+ORDE.map((k,n)=>'<div class="fase'+(n===fi?' nu':'')+'"><b>'+FASE[k].e+' '+FASE[k].n+'</b>'+FASE[k].sub+'</div>').join('')+'</div>';
+ const sh=(n,k,t,x)=>'<div class="sh"><span class="tile">0'+n+'</span><div><div class="sk">'+k+'</div><h3>'+t+'</h3></div>'+(x||'')+'</div>';
+ const WK=['Landen','Jouw fase','Jouw doel','Delen'];
  r.innerHTML=
- '<div class="prof"><div class="lbl">Jouw fase in de Unleash-methode</div><h2>'+p.f.e+' '+p.f.n+'</h2><p style="font-weight:800;color:#7B4FB8;margin-bottom:8px">'+p.f.sub[0].toUpperCase()+p.f.sub.slice(1)+'</p><p>'+p.f.d+'</p><div class="chips"><span class="chip">'+TYPEN[A.type][0].toUpperCase()+TYPEN[A.type].slice(1)+'</span><span class="chip">Doel: '+p.d[0]+'</span></div></div>'+
- '<div class="sec"><h3>Je route voor de komende vier weken</h3><div class="route">'+p.weeks.map((w,n)=>'<div class="stop"><span class="dot">'+(n+1)+'</span><h4>Week '+(n+1)+' · '+w[0]+'</h4><p>'+w[1]+'</p><span class="where">📍 '+w[2]+'</span></div>').join('')+'</div><div class="tip">⏱ '+TIJD[A.tijd]+'</div></div>'+
- '<div class="sec"><h3>Vandaag nog</h3><div class="today">'+
-  ['Stuur je game plan hieronder naar Anouk en zet het in een post in de categorie Start hier.','Open de eerste halte van je route: '+p.l[2]+'.','Zet de '+p.f.tool+' alvast klaar (Vault › '+p.f.where+').'].map((s,n)=>'<label><input type="checkbox" data-t="'+n+'"><span>'+s+'</span></label>').join('')+
+ '<div class="ckbar"><span class="lbl" id="vLbl"></span><div class="track"><i id="vBar"></i></div><button id="again">Opnieuw invullen</button></div>'+
+ '<div class="sec">'+sh(1,'Vier weken','Je route')+'<div class="rows">'+p.weeks.map((w,n)=>'<div class="row"><span class="wk w"><small>Week</small>'+(n+1)+'</span><div><h4>'+w[0]+'</h4><p>'+w[1]+'</p><span class="where">📍 '+w[2]+'</span></div></div>').join('')+'</div><div class="tip">⏱ '+TIJD[A.tijd]+'</div></div>'+
+ '<div class="sec" id="vSec">'+sh(2,'Eerste stappen','Vandaag nog','<span class="tel" id="vTel"></span>')+'<div class="rows today">'+
+  ['Stuur je game plan hieronder naar Anouk en zet het in een post in de categorie Start hier.','Open de eerste halte van je route: '+p.l[2]+'.','Zet de '+p.f.tool+' alvast klaar (Vault › '+p.f.where+').'].map((t,n)=>'<label class="row"><input type="checkbox" data-t="'+n+'"><span class="bx">✓</span><span class="tx">'+t+'</span></label>').join('')+
  '</div><div class="tip">💡 '+LEER[A.leer]+'</div></div>'+
- '<div class="sec" id="stuur"><h3>Stuur je game plan naar Anouk</h3><p style="color:var(--sub);margin:0 0 12px">Dan weet ik waar je staat en kan ik je gericht verder helpen in de community. Je antwoorden gaan automatisch mee, jij vult alleen je naam en e-mail in.</p><div class="box" style="padding:6px"><iframe id="lipaForm" title="Stuur je game plan" style="width:100%;height:330px;border:none;border-radius:12px" data-layout="{\'id\':\'INLINE\'}" data-trigger-type="alwaysShow" data-activation-type="alwaysActivated" data-deactivation-type="neverDeactivate" data-form-name="Unleash game plan quiz" data-height="330" data-layout-iframe-id="inline-leyVNaQzhCwencrkF8Xx" data-form-id="leyVNaQzhCwencrkF8Xx"></iframe></div></div>'+'<div class="sec"><h3>Deel je game plan</h3><div class="box"><pre id="shareT"></pre><button class="btn gold" data-c="shareT">Kopieer voor de community</button><span class="ok" id="ok_shareT"></span></div></div>'+
- '<div class="sec"><h3>Jouw eerste opdracht voor Claude</h3><div class="box"><pre id="promptT"></pre><button class="btn gold" data-c="promptT">Kopieer de prompt</button><span class="ok" id="ok_promptT"></span></div><p style="color:var(--sub);margin-top:8px">Plak hem in een nieuw gesprek in Claude, of in je Claude-project als je dat al hebt.</p></div>'+
- '<div class="nav" style="justify-content:center;margin-top:30px"><button class="btn ghost" id="again">Opnieuw invullen</button></div>';
+ '<div class="sec" id="stuur">'+sh(3,'Zo kan ik meekijken','Stuur je game plan naar Anouk')+'<p class="intro">Dan weet ik waar je staat en kan ik je gericht verder helpen in de community. Je antwoorden gaan automatisch mee, jij vult alleen je naam en e-mail in.</p><div class="formbox"><iframe id="lipaForm" title="Stuur je game plan" style="width:100%;height:330px;border:none;border-radius:12px" data-layout="{\'id\':\'INLINE\'}" data-trigger-type="alwaysShow" data-activation-type="alwaysActivated" data-deactivation-type="neverDeactivate" data-form-name="Unleash game plan quiz" data-height="330" data-layout-iframe-id="inline-leyVNaQzhCwencrkF8Xx" data-form-id="leyVNaQzhCwencrkF8Xx"></iframe></div><p class="intro" style="margin:12px 0 0">Zie je hier geen formulier? <a id="lipaLink" target="_blank" rel="noopener" style="color:#7B4FB8;font-weight:800">Open het in een nieuw tabblad</a>.</p></div>'+
+ '<div class="sec">'+sh(4,'In de community','Deel je game plan')+'<div class="share"><pre id="shareT"></pre><button class="btn gold" data-c="shareT">Kopieer voor de community</button><span class="ok" id="ok_shareT"></span></div></div>'+
+ '<div class="sec">'+sh(5,'Aan de slag','Jouw eerste opdracht voor Claude')+'<div class="prompt"><pre id="promptT"></pre><button class="btn gold" data-c="promptT">Kopieer de prompt</button><span class="ok" id="ok_promptT"></span></div><div class="tip">Plak hem in een nieuw gesprek in Claude, of in je Claude-project als je dat al hebt.</div></div>'+
+ '<div class="eind"><h3>Je route staat. Nu de eerste stap.</h3><p>Begin bij week 1 en laat in de community weten waar je staat.</p></div>';
  $('shareT').textContent=share;$('promptT').textContent=prompt;
  const lab=(qi,v)=>{const o=Q[qi].o.find(x=>x[0]===v);return o?o[2]:''};
  const ant='Fase: '+p.f.n+' | Claude: '+lab(0,A.level)+' | Werk: '+lab(1,A.type)+' | Vastloper: '+lab(2,A.fase)+' | Doel 30 dagen: '+lab(3,A.doel)+' | Tijd: '+lab(4,A.tijd)+' | Leren: '+lab(5,A.leer);
- $('lipaForm').src='https://api.leadconnectorhq.com/widget/form/leyVNaQzhCwencrkF8Xx?'+new URLSearchParams({game_plan_profiel:p.f.n,game_plan_antwoorden:ant}).toString();
+ const fu='https://api.leadconnectorhq.com/widget/form/leyVNaQzhCwencrkF8Xx?'+new URLSearchParams({game_plan_profiel:p.f.n,game_plan_antwoorden:ant}).toString();$('lipaForm').src=fu;$('lipaLink').href=fu;
  let done={};try{done=JSON.parse(localStorage.getItem(KEY)).done||{}}catch(e){}
- r.querySelectorAll('.today input').forEach(c=>{c.checked=!!done[c.dataset.t];c.addEventListener('change',()=>{done[c.dataset.t]=c.checked;try{localStorage.setItem(KEY,JSON.stringify({A,done,res:1}))}catch(e){}})});
+ const boxes=[...r.querySelectorAll('.today input')];
+ const upd=()=>{const n=boxes.filter(c=>c.checked).length;$('vLbl').textContent='Vandaag: '+n+' van '+boxes.length+' gedaan';$('vBar').style.width=(n/boxes.length*100)+'%';$('vTel').textContent=n+' / '+boxes.length;$('vSec').classList.toggle('klaar',n===boxes.length)};
+ boxes.forEach(c=>{c.checked=!!done[c.dataset.t];c.addEventListener('change',()=>{done[c.dataset.t]=c.checked;upd();try{localStorage.setItem(KEY,JSON.stringify({A,done,res:1}))}catch(e){}})});upd();
  try{localStorage.setItem(KEY,JSON.stringify({A,done,res:1}))}catch(e){}
  window.scrollTo({top:0,behavior:'smooth'});
 }
