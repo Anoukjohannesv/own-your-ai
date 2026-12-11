@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jouw Unleash game plan</title>
+<meta name="claude:search" content="Een mini quiz van zes vragen voor nieuwe leden van een Skool-community over Claude en AI voor ondernemers. Na de vragen krijg je een persoonlijk game plan: je profiel, een route van vier weken langs de cursussen en tools, je eerste stappen, een tekst om te delen en een prompt voor Claude. Donker paarse kop met goud, licht werkvlak.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,800;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, helder, aanmoedigend; een gids die je de weg wijst
+   IDEA: een routekaart met vier haltes, als een schatkaart die je zelf invult
+   PICTURE: de quiz zelf bovenaan, daarna een getekende route met vier stations
+   COLOUR and TYPE: donker plum kop met goud, licht werkvlak met plum en goud accenten; Fraunces vet + Plus Jakarta Sans
+   LAYOUT: één rustige kolom, vraagkaart, daarna game plan als kaart en route */
+:root{color-scheme:light;--bg:#FBF7F2;--card:#fff;--ink:#241B2B;--sub:#6B5C78;--line:#E8DFEE;--plum:#3B2157;--plum2:#2A163F;--viol:#7B4FB8;--lav:#EFE6F7;--gold:#D6B47E;--goldD:#9A7638;--teal:#2F7C7A}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Plus Jakarta Sans',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Fraunces',Georgia,serif;letter-spacing:-.015em;line-height:1.08;margin:0;text-wrap:balance}
+.hero{position:relative;color:#F6EFFA;padding:clamp(34px,6vw,72px) max(5vw,18px) clamp(90px,10vw,120px);overflow:hidden;
+background:radial-gradient(38% 60% at 6% 10%,rgba(214,180,126,.28),transparent 70%),radial-gradient(45% 70% at 96% 100%,rgba(47,124,122,.5),transparent 70%),radial-gradient(50% 70% at 70% 0%,rgba(138,79,209,.55),transparent 70%),linear-gradient(135deg,#2A163F,#3B2157 45%,#1F1233)}
+.hero::after{content:"";position:absolute;left:-5%;right:-5%;bottom:38px;height:2px;background:linear-gradient(90deg,transparent,rgba(230,207,162,.9),transparent);transform:rotate(-2deg)}
+.hin{max-width:760px;margin:0 auto;position:relative;z-index:1}
+.pill{display:inline-block;font-size:13px;font-weight:800;color:var(--plum2);background:linear-gradient(135deg,#F3DDB0,#D6B47E);padding:6px 14px;border-radius:999px}
+.hero h1{font-size:clamp(36px,6vw,56px);font-weight:800;margin:18px 0 14px;color:#FFF8F0}
+.gold{background:linear-gradient(100deg,#F6E3B8,#D6B47E 45%,#F3DDB0 70%,#C79E5E);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{font-size:18px;max-width:600px;margin:0;color:rgba(246,239,250,.9)}
+main{max-width:760px;margin:-70px auto 0;padding:0 max(4vw,14px) 60px;position:relative;z-index:2}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 18px 44px rgba(59,33,87,.10);padding:clamp(22px,4vw,40px)}
+.bar{height:8px;background:var(--lav);border-radius:99px;overflow:hidden;margin-bottom:10px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--viol),var(--gold));border-radius:99px;transition:width .4s}
+.count{font-size:14px;color:var(--sub);font-weight:600;margin-bottom:18px}
+.q h2{font-size:clamp(24px,3.6vw,32px);color:var(--plum);margin-bottom:6px}
+.q .hint{color:var(--sub);margin:0 0 20px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:14px;align-items:center;width:100%;text-align:left;font:inherit;font-weight:600;color:var(--ink);background:#FBF7F2;border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;min-height:56px;cursor:pointer;transition:border-color .2s,background .2s,transform .2s}
+.opt:hover{border-color:var(--viol);background:#fff}
+.opt:focus-visible,.btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.opt.on{border-color:var(--viol);background:var(--lav)}
+.opt .k{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--lav);color:var(--plum);font-size:18px}
+.opt small{display:block;font-weight:500;color:var(--sub);font-size:14px}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:22px;flex-wrap:wrap}
+.btn{font:inherit;font-weight:800;border-radius:999px;padding:12px 22px;min-height:46px;cursor:pointer;border:1.5px solid transparent}
+.btn.gold{background:linear-gradient(135deg,#F3DDB0,#D6B47E);color:var(--plum2);-webkit-text-fill-color:currentColor}
+.btn.ghost{background:#fff;color:var(--plum);border-color:#D9CDE3}
+.btn:disabled{opacity:.45;cursor:default}
+.hide{display:none!important}
+/* resultaat */
+.prof{background:linear-gradient(135deg,#2A163F,#3B2157 55%,#1F1233);color:#F6EFFA;border-radius:22px;padding:clamp(24px,4vw,40px);position:relative;overflow:hidden;box-shadow:0 18px 44px rgba(59,33,87,.22)}
+.prof::before{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(214,180,126,.35),transparent 70%)}
+.prof .lbl{color:#E6CFA2;font-weight:700;font-size:14px}
+.prof h2{font-size:clamp(34px,5vw,48px);font-weight:800;margin:6px 0 10px}
+.prof p{margin:0;max-width:560px;color:rgba(246,239,250,.88)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{font-size:14px;font-weight:700;padding:7px 13px;border-radius:999px;border:1.5px solid rgba(230,207,162,.55);background:rgba(255,255,255,.08)}
+.sec{margin-top:28px}
+.sec>h3{font-size:26px;color:var(--plum);margin-bottom:12px}
+.route{position:relative;display:grid;gap:14px;padding-left:44px}
+.route::before{content:"";position:absolute;left:17px;top:10px;bottom:10px;border-left:3px dashed var(--gold)}
+.stop{position:relative;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.stop .dot{position:absolute;left:-44px;top:14px;width:37px;height:37px;border-radius:50%;background:var(--plum);color:#F3DDB0;display:grid;place-items:center;font-family:'Fraunces',serif;font-weight:800;font-size:17px;box-shadow:0 0 0 5px var(--bg)}
+.stop:last-child .dot{background:linear-gradient(135deg,#F3DDB0,#D6B47E);color:var(--plum2)}
+.stop h4{margin:0 0 4px;font-size:17px;color:var(--plum)}
+.stop p{margin:0;color:var(--sub)}
+.stop b{color:var(--ink)}
+.where{display:inline-block;margin-top:8px;font-size:13px;font-weight:700;color:var(--teal);background:#E6F2F1;border-radius:99px;padding:3px 10px}
+.today{display:grid;gap:10px;counter-reset:t}
+.today label{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;cursor:pointer}
+.today input{width:22px;height:22px;accent-color:var(--viol);flex:none;margin-top:2px}
+.today label:has(input:checked) span{text-decoration:line-through;color:var(--sub)}
+.tip{background:var(--lav);border-left:4px solid var(--gold);border-radius:12px;padding:14px 16px;margin-top:12px}
+.box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.box pre{white-space:pre-wrap;font:15px/1.55 'Plus Jakarta Sans',sans-serif;margin:0 0 12px;color:var(--ink)}
+.ok{color:var(--teal);font-weight:700;font-size:14px;margin-left:8px}
+.foot{text-align:center;color:var(--sub);font-size:14px;margin-top:34px}
+@media(max-width:600px){.hero p{font-size:16px}.route{padding-left:36px}.stop .dot{left:-38px;width:32px;height:32px;font-size:15px}.route::before{left:14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="hin">
+<span class="pill">✦ Start hier</span>
+<h1>Jouw <span class="gold">Unleash</span> game plan</h1>
+<p>Zes korte vragen, twee minuten. Daarna weet je precies waar je begint, welke tools bij jou passen en wat je de komende vier weken doet.</p>
+</div></header>
+
+<main>
+<section class="card" id="quiz">
+<div class="bar"><i id="barI"></i></div>
+<div class="count" id="count"></div>
+<div class="q" id="q"></div>
+<div class="nav"><button class="btn ghost" id="back">← Terug</button><button class="btn gold" id="next" disabled>Volgende →</button></div>
+</section>
+
+<section id="result" class="hide"></section>
+<p class="foot">Unleash AI Studio · je antwoorden blijven in deze browser, tenzij je ze naar Anouk stuurt</p>
+</main>
+
+<script>
+{
+const Q=[
+{id:'level',t:'Hoe vertrouwd ben je met Claude?',h:'Er is geen goed of fout antwoord. Dit bepaalt waar je instapt.',o:[
+['nieuw','🌱','Nog nooit gebruikt','Ik begin echt bij het begin'],
+['soms','💬','Af en toe een vraag','ChatGPT of Claude, maar zonder vaste aanpak'],
+['wekelijks','⚡','Ik gebruik het wekelijks','Ik wil er meer uit halen'],
+['bouwer','🛠️','Ik bouw al dingen','Projecten, artifacts of eigen tools']]},
+{id:'type',t:'Wat voor werk doe je?',h:'Zo krijg je straks templates die bij jouw klanten passen.',o:[
+['coach','🧭','Coach','Ik begeleid mensen naar een doel'],
+['therapeut','🌿','Therapeut of behandelaar','Ik werk met lichaam, gevoel of herstel'],
+['dienst','💼','Andere dienstverlener','Trainer, adviseur, creatief, consultant'],
+['starter','✨','Ik sta aan het begin','Mijn bedrijf of aanbod is nog in de maak']]},
+{id:'fase',t:'Waar loop je nu het meest op vast?',h:'Kies wat het hardst schuurt.',o:[
+['uncover','🔍','Mijn boodschap','Ik weet niet goed wat ik wil zeggen of hoe ik me laat zien'],
+['align','🎯','Mijn aanbod','Wat bied ik aan, voor wie en voor welke prijs?'],
+['build','🧱','Zichtbaar worden','Content, een pagina of weggever: het komt er niet uit'],
+['flow','🌊','Rust en ritme','Te veel losse eindjes, geen vast systeem']]},
+{id:'doel',t:'Wat wil je over 30 dagen voor elkaar hebben?',h:'Eén ding. Het mag klein zijn.',o:[
+['stem','🎙️','Claude schrijft in mijn stem','Geen standaard AI-teksten meer'],
+['aanbod','💎','Een helder aanbod','Dat ik zonder twijfel kan noemen'],
+['weggever','🧲','Een weggever of pagina','Iets wat nieuwe mensen naar me toe brengt'],
+['ritme','📅','Een vaste weekroutine','Waarin AI me tijd teruggeeft'],
+['klant','🎁','Iets moois voor mijn klanten','Een eigen tool of template met mijn naam erop']]},
+{id:'tijd',t:'Hoeveel tijd heb je per week?',h:'Wees eerlijk, je plan past zich aan.',o:[
+['1','⏳','Ongeveer een uur',''],['3','🕐','Twee tot drie uur',''],['meer','🚀','Meer dan drie uur','']]},
+{id:'leer',t:'Hoe leer je het liefst?',h:'Dan krijg je een tip die bij jou past.',o:[
+['kijk','🎬','Kijken','Video aan en meekijken'],['stap','📋','Stap voor stap','Lezen, doen, afvinken'],['doe','🧪','Gewoon proberen','Meteen iets openen en aanpassen'],['samen','🤝','Samen','Vragen stellen en meedoen in de live Q&A']]}
+];
+const FASE={
+uncover:{n:'De Ontdekker',e:'🔍',m:'Uncover',d:'Je hebt veel in je, maar het staat nog niet scherp in woorden. Jij wint het meest als je eerst ontdekt wat jou eigen maakt. Daarna schrijft Claude met je mee in plaats van voor je.',tool:'Unleash Inzichtkaarten en Own Your AI',where:'De AI Marketing Vault › Uncover'},
+align:{n:'De Richtingkiezer',e:'🎯',m:'Align',d:'Je weet wat je kunt, nu mag het een aanbod worden dat klopt. Jij wint het meest met keuzes: voor wie, wat en waarom nu. Claude helpt je om die keuzes helder op papier te krijgen.',tool:'Aanbodkompas en het Merkjasje',where:'De AI Marketing Vault › Align'},
+build:{n:'De Bouwer',e:'🧱',m:'Build',d:'Je weet wat je wilt brengen, het moet nu de wereld in. Jij wint het meest als je snel iets maakt wat mensen kunnen zien, openen en delen. Klaar is beter dan perfect.',tool:'Landingspagina Checklist',where:'De AI Marketing Vault › Build'},
+flow:{n:'De Flowmaker',e:'🌊',m:'Flow',d:'Je doet al veel, maar alles vraagt aandacht tegelijk. Jij wint het meest met een vast ritme waarin Claude het voorwerk doet, zodat jij energie overhoudt voor je klanten.',tool:'Unleash Businessplanner',where:'De AI Marketing Vault › Flow'}};
+const LEVEL={
+nieuw:['Leer Claude kennen','Doe de lessen over wat Claude is, je eerste gesprek en werken met projecten. Rustig aan, één les per keer.','Zo werkt Claude'],
+soms:['Van losse vragen naar een vaste aanpak','Maak je eerste Claude-project met wat over jou en je bedrijf, en kijk de les over artifacts.','Zo werkt Claude'],
+wekelijks:['Haal meer uit Claude','Ga voor de lessen over artifacts: wat ze zijn, hoe je ze in je eigen merk zet en hoe je ze met klanten deelt.','Zo werkt Claude + Minicursus artifacts'],
+bouwer:['Bouw met artifacts','Loop de minicursus over artifacts door en kies meteen een template om naar je eigen merk om te zetten.','De Template Bibliotheek › Begin hier']};
+const DOEL={
+stem:['Claude in jouw stem','Leg je stem vast met <b>Own Your AI</b> en zet de uitkomst in je Claude-project. Laat Claude daarna je eerstvolgende post schrijven en pas aan tot je jezelf hoort.','De AI Marketing Vault › Uncover'],
+aanbod:['Je aanbod op één pagina','Vul het Aanbodkompas in en laat Claude er drie versies van één zin van maken: voor wie, wat ze krijgen, wat het oplevert.','De AI Marketing Vault › Align'],
+weggever:['Je eerste weggever','Kies een template die je kunt weggeven, zoals de Checklist of de Mini Cursus, en maak hem helemaal van jou. Gebruik daarna de Landingspagina Checklist.','De Template Bibliotheek'],
+ritme:['Je weekritme','Zet je week in de Weekplanner en kies één vast moment waarop Claude je content of administratie voorbereidt.','De Template Bibliotheek + Vault › Flow'],
+klant:['Een tool met jouw naam','Kies één template voor je klanten en zet hem om naar je eigen merk. Deel de link met één klant en vraag wat ze ervan vindt.','De Template Bibliotheek']};
+const TYPE={coach:['Levenswiel','Mijlpaal Tracker','Werkboek Flipbook'],therapeut:['Reflectiejournal','Adem-gids','5-4-3-2-1 Aarden'],dienst:['Checklist','Weekplanner','Mini Cursus'],starter:['Startklaar Score Quiz','Merk Planner','Checklist']};
+const TYPEN={coach:'coach',therapeut:'therapeut',dienst:'dienstverlener',starter:'beginnende ondernemer'};
+const TIJD={'1':'Je hebt ongeveer een uur per week. Neem één halte per week en sla niets over: kleine stappen tellen.','3':'Met twee tot drie uur per week loop je deze route precies in vier weken.','meer':'Met meer dan drie uur kun je twee haltes per week nemen. Ben je na twee weken rond? Bouw dan je eigen template en laat het zien in de community.'};
+const LEER={kijk:'Jij leert door te kijken. Begin bij de video’s in Start hier en kijk elke les eerst helemaal, voordat je zelf iets doet.',stap:'Jij leert stap voor stap. Volg de lessen in volgorde en vink de actiestappen onderaan elke les af.',doe:'Jij leert door te doen. Open meteen een template in De Template Bibliotheek, kopieer hem en verander wat je wilt. Fouten mogen.',samen:'Jij leert samen. Zet je vraag vooraf in de categorie Q&A en kom naar de live call. Zie je iets moois bij een ander? Reageer eronder.'};
+
+const KEY='unleash-gameplan-v1';
+let A={},i=0;
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.A)A=s.A}catch(e){}
+const $=id=>document.getElementById(id);
+
+function drawQ(){
+ const q=Q[i];
+ $('barI').style.width=(i/Q.length*100)+'%';
+ $('count').textContent='Vraag '+(i+1)+' van '+Q.length;
+ $('q').innerHTML='<h2>'+q.t+'</h2><p class="hint">'+q.h+'</p><div class="opts">'+q.o.map(o=>'<button class="opt'+(A[q.id]===o[0]?' on':'')+'" data-v="'+o[0]+'"><span class="k">'+o[1]+'</span><span>'+o[2]+(o[3]?'<small>'+o[3]+'</small>':'')+'</span></button>').join('')+'</div>';
+ $('back').style.visibility=i?'visible':'hidden';
+ $('next').disabled=!A[q.id];
+ $('next').textContent=i===Q.length-1?'Maak mijn game plan ✦':'Volgende →';
+}
+$('q').addEventListener('click',e=>{
+ const b=e.target.closest('.opt');if(!b)return;
+ A[Q[i].id]=b.dataset.v;save();
+ $('q').querySelectorAll('.opt').forEach(x=>x.classList.toggle('on',x===b));
+ $('next').disabled=false;
+ setTimeout(()=>{if(i<Q.length-1){i++;drawQ()}},260);
+});
+$('next').addEventListener('click',()=>{if(i<Q.length-1){i++;drawQ()}else showResult()});
+$('back').addEventListener('click',()=>{if(i>0){i--;drawQ()}});
+function save(){try{localStorage.setItem(KEY,JSON.stringify({A}))}catch(e){}}
+
+function plan(){
+ const f=FASE[A.fase],l=LEVEL[A.level],d=DOEL[A.doel],t=TYPE[A.type];
+ return {f,l,d,t,weeks:[
+  ['Landen',l[0]+'. '+l[1],l[2]],
+  ['Jouw focus: '+f.m,'Open de <b>'+f.tool+'</b> en neem er rustig de tijd voor. Dit is de plek waar jij nu het meeste wint.',f.where],
+  ['Jouw doel: '+d[0],d[1],d[2]],
+  ['Voor je klanten en delen','Kies uit <b>'+t.join(', ')+'</b> één template die past bij je klanten en maak hem van jou. Deel daarna je resultaat in Winst van de week.','De Template Bibliotheek › Templates voor je klanten']
+ ]};
+}
+function plain(s){return s.replace(/<[^>]+>/g,'')}
+function showResult(){
+ const p=plan();
+ const share='✦ Mijn Unleash game plan\n\nIk ben '+p.f.n+' '+p.f.e+' en werk als '+TYPEN[A.type]+'.\nMijn focus: '+p.f.m+'.\nOver 30 dagen wil ik: '+p.d[0].toLowerCase()+'.\nMijn eerste stap deze week: '+p.l[0].toLowerCase()+'.\n\nWie loopt dezelfde route? 👇';
+ const prompt='Ik ben '+TYPEN[A.type]+' en ik zit in de fase '+p.f.m+' van de Unleash-methode. Waar ik nu op vastloop: '+Q[2].o.find(o=>o[0]===A.fase)[3].toLowerCase()+'. Over 30 dagen wil ik: '+p.d[0].toLowerCase()+'. Ik heb '+Q[4].o.find(o=>o[0]===A.tijd)[2].toLowerCase()+' per week.\n\nStel me eerst vijf korte vragen over mijn bedrijf en mijn klanten, één voor één. Maak daarna een concreet plan voor deze week met maximaal drie taken, en zeg bij elke taak hoe jij me erbij helpt.';
+ $('quiz').classList.add('hide');
+ const r=$('result');r.classList.remove('hide');
+ r.innerHTML=
+ '<div class="prof"><div class="lbl">Jouw profiel</div><h2>'+p.f.e+' '+p.f.n+'</h2><p>'+p.f.d+'</p><div class="chips"><span class="chip">Fase: '+p.f.m+'</span><span class="chip">'+TYPEN[A.type][0].toUpperCase()+TYPEN[A.type].slice(1)+'</span><span class="chip">Doel: '+p.d[0]+'</span></div></div>'+
+ '<div class="sec"><h3>Je route voor de komende vier weken</h3><div class="route">'+p.weeks.map((w,n)=>'<div class="stop"><span class="dot">'+(n+1)+'</span><h4>Week '+(n+1)+' · '+w[0]+'</h4><p>'+w[1]+'</p><span class="where">📍 '+w[2]+'</span></div>').join('')+'</div><div class="tip">⏱ '+TIJD[A.tijd]+'</div></div>'+
+ '<div class="sec"><h3>Vandaag nog</h3><div class="today">'+
+  ['Stuur je game plan hieronder naar Anouk en zet het in een post in de categorie Start hier.','Open de eerste halte van je route: '+p.l[2]+'.','Zet de '+p.f.tool+' alvast klaar voor volgende week.'].map((s,n)=>'<label><input type="checkbox" data-t="'+n+'"><span>'+s+'</span></label>').join('')+
+ '</div><div class="tip">💡 '+LEER[A.leer]+'</div></div>'+
+ '<div class="sec" id="stuur"><h3>Stuur je game plan naar Anouk</h3><p style="color:var(--sub);margin:0 0 12px">Dan weet ik waar je staat en kan ik je gericht verder helpen in de community. Je antwoorden gaan automatisch mee, jij vult alleen je naam en e-mail in.</p><div class="box" style="padding:6px"><iframe id="lipaForm" title="Stuur je game plan" style="width:100%;height:330px;border:none;border-radius:12px" data-layout="{\'id\':\'INLINE\'}" data-trigger-type="alwaysShow" data-activation-type="alwaysActivated" data-deactivation-type="neverDeactivate" data-form-name="Unleash game plan quiz" data-height="330" data-layout-iframe-id="inline-leyVNaQzhCwencrkF8Xx" data-form-id="leyVNaQzhCwencrkF8Xx"></iframe></div></div>'+'<div class="sec"><h3>Deel je game plan</h3><div class="box"><pre id="shareT"></pre><button class="btn gold" data-c="shareT">Kopieer voor de community</button><span class="ok" id="ok_shareT"></span></div></div>'+
+ '<div class="sec"><h3>Jouw eerste opdracht voor Claude</h3><div class="box"><pre id="promptT"></pre><button class="btn gold" data-c="promptT">Kopieer de prompt</button><span class="ok" id="ok_promptT"></span></div><p style="color:var(--sub);margin-top:8px">Plak hem in een nieuw gesprek in Claude, of in je Claude-project als je dat al hebt.</p></div>'+
+ '<div class="nav" style="justify-content:center;margin-top:30px"><button class="btn ghost" id="again">Opnieuw invullen</button></div>';
+ $('shareT').textContent=share;$('promptT').textContent=prompt;
+ const lab=(qi,v)=>{const o=Q[qi].o.find(x=>x[0]===v);return o?o[2]:''};
+ const ant='Profiel: '+p.f.n+' ('+p.f.m+') | Claude: '+lab(0,A.level)+' | Werk: '+lab(1,A.type)+' | Vastloper: '+lab(2,A.fase)+' | Doel 30 dagen: '+lab(3,A.doel)+' | Tijd: '+lab(4,A.tijd)+' | Leren: '+lab(5,A.leer);
+ $('lipaForm').src='https://api.leadconnectorhq.com/widget/form/leyVNaQzhCwencrkF8Xx?'+new URLSearchParams({game_plan_profiel:p.f.n,game_plan_antwoorden:ant}).toString();
+ let done={};try{done=JSON.parse(localStorage.getItem(KEY)).done||{}}catch(e){}
+ r.querySelectorAll('.today input').forEach(c=>{c.checked=!!done[c.dataset.t];c.addEventListener('change',()=>{done[c.dataset.t]=c.checked;try{localStorage.setItem(KEY,JSON.stringify({A,done,res:1}))}catch(e){}})});
+ try{localStorage.setItem(KEY,JSON.stringify({A,done,res:1}))}catch(e){}
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+$('result').addEventListener('click',async e=>{
+ const c=e.target.closest('[data-c]');
+ if(c){const id=c.dataset.c,txt=$(id).textContent;let ok=false;
+  try{await navigator.clipboard.writeText(txt);ok=true}catch(err){
+   const r=document.createRange();r.selectNodeContents($(id));const s=getSelection();s.removeAllRanges();s.addRange(r);}
+  $('ok_'+id).textContent=ok?'Gekopieerd ✓':'Tekst geselecteerd, kopieer met Ctrl+C';return}
+ if(e.target.id==='again'){A={};i=0;try{localStorage.removeItem(KEY)}catch(err){}$('result').classList.add('hide');$('quiz').classList.remove('hide');drawQ();window.scrollTo({top:0})}
+});
+let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
+if(saved&&saved.res&&Q.every(q=>A[q.id]))showResult();else drawQ();
+}
+</script>
+<script src="https://link.msgsndr.com/js/form_embed.js"></script>
+</body>
+</html>
