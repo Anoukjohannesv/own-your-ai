@@ -46,13 +46,13 @@ main{max-width:760px;margin:-70px auto 0;padding:0 max(4vw,14px) 60px;position:r
 .btn:disabled{opacity:.45;cursor:default}
 .hide{display:none!important}
 /* resultaat */
-.prof{background:linear-gradient(135deg,#2A163F,#3B2157 55%,#1F1233);color:#F6EFFA;border-radius:22px;padding:clamp(24px,4vw,40px);position:relative;overflow:hidden;box-shadow:0 18px 44px rgba(59,33,87,.22)}
-.prof::before{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(214,180,126,.35),transparent 70%)}
-.prof .lbl{color:#E6CFA2;font-weight:700;font-size:14px}
-.prof h2{font-size:clamp(34px,5vw,48px);font-weight:800;margin:6px 0 10px}
-.prof p{margin:0;max-width:560px;color:rgba(246,239,250,.88)}
+.prof{background:#fff;color:#241B2B;border-radius:22px;padding:clamp(24px,4vw,40px);position:relative;overflow:hidden;border:2px solid #D6B47E;box-shadow:0 22px 50px rgba(20,8,36,.35)}
+.prof::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:linear-gradient(90deg,#F3DDB0,#D6B47E,#C79E5E,#F3DDB0)}
+.prof .lbl{color:#9A7638;font-weight:800;font-size:14px}
+.prof h2{font-size:clamp(34px,5vw,48px);font-weight:800;margin:6px 0 10px;color:#3B2157}
+.prof p{margin:0;max-width:560px;color:#4A3D57}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-.chip{font-size:14px;font-weight:700;padding:7px 13px;border-radius:999px;border:1.5px solid rgba(230,207,162,.55);background:rgba(255,255,255,.08)}
+.chip{font-size:14px;font-weight:700;padding:7px 13px;border-radius:999px;border:1.5px solid #D9CDE3;background:#EFE6F7;color:#3B2157}
 .sec{margin-top:28px}
 .sec>h3{font-size:26px;color:var(--plum);margin-bottom:12px}
 .route{position:relative;display:grid;gap:14px;padding-left:44px}
@@ -190,7 +190,7 @@ function showResult(){
  $('quiz').classList.add('hide');
  const r=$('result');r.classList.remove('hide');
  r.innerHTML=
- '<div class="prof"><div class="lbl">Jouw fase in de Unleash-methode</div><h2>'+p.f.e+' '+p.f.n+'</h2><p style="font-weight:700;color:#E6CFA2;margin-bottom:8px">'+p.f.sub[0].toUpperCase()+p.f.sub.slice(1)+'</p><p>'+p.f.d+'</p><div class="chips"><span class="chip">'+TYPEN[A.type][0].toUpperCase()+TYPEN[A.type].slice(1)+'</span><span class="chip">Doel: '+p.d[0]+'</span></div></div>'+
+ '<div class="prof"><div class="lbl">Jouw fase in de Unleash-methode</div><h2>'+p.f.e+' '+p.f.n+'</h2><p style="font-weight:800;color:#7B4FB8;margin-bottom:8px">'+p.f.sub[0].toUpperCase()+p.f.sub.slice(1)+'</p><p>'+p.f.d+'</p><div class="chips"><span class="chip">'+TYPEN[A.type][0].toUpperCase()+TYPEN[A.type].slice(1)+'</span><span class="chip">Doel: '+p.d[0]+'</span></div></div>'+
  '<div class="sec"><h3>Je route voor de komende vier weken</h3><div class="route">'+p.weeks.map((w,n)=>'<div class="stop"><span class="dot">'+(n+1)+'</span><h4>Week '+(n+1)+' · '+w[0]+'</h4><p>'+w[1]+'</p><span class="where">📍 '+w[2]+'</span></div>').join('')+'</div><div class="tip">⏱ '+TIJD[A.tijd]+'</div></div>'+
  '<div class="sec"><h3>Vandaag nog</h3><div class="today">'+
   ['Stuur je game plan hieronder naar Anouk en zet het in een post in de categorie Start hier.','Open de eerste halte van je route: '+p.l[2]+'.','Zet de '+p.f.tool+' alvast klaar (Vault › '+p.f.where+').'].map((s,n)=>'<label><input type="checkbox" data-t="'+n+'"><span>'+s+'</span></label>').join('')+
